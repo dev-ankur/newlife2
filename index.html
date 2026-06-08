@@ -1,11 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ANKUR SHAH</title>
+  <title>Ankur Shah</title>
+  
+
+  <!-- Link para a fonte Poppins do Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Estilos gerais */
+    body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #0a0a0a; /* Preto escuro para fundo de galáxia */
+      font-family: 'Poppins', sans-serif; /* Fonte Poppins */
+      position: relative;
+      color: #e0e0e0; /* Cinza claro para o texto */
+      flex-direction: column; /* Alinha o conteúdo na coluna */
+    }
+
+    canvas {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    
+
+    /* Centralizando o texto */
+    #text-container {
+      text-align: center;
+      z-index: 1;
+    }
+
+    #main-text {
+      font-size: 5rem;
+      margin: 0;
+      letter-spacing: 3px;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+   
+
+    /* Responsividade para telas menores */
+    @media (max-width: 768px) {
+      #main-text {
+        font-size: 4rem;
+      }
+
+      #sub-text {
+        font-size: 1.5rem;
+      }
+
+      
+    }
+
+    @media (max-width: 480px) {
+      #main-text {
+        font-size: 3.5rem;
+      }
+
+      #sub-text {
+        font-size: 1.3rem;
+      }
+
+      
+    }
+  </style>
 </head>
+
 <body>
-  <h1>Coming soon...</h1>
+
+  <canvas id="canvas"></canvas>
+
+  <!-- Texto -->
+  <div id="text-container">
+    <div id="main-text">Coming Soon</div>
+    <!-- <div id="sub-text">em breve...</div> -->
+  </div>
+
+  <script>
+    // Variáveis de animação
+    const canvas = document.getElementById('canvas');
+    const context = canvas.getContext('2d');
+    let particles = [];
+    const numParticles = 500; // Aumentei o número de partículas para um efeito mais denso
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Função para gerar as bolinhas
+    function createParticle() {
+      const size = Math.random() * 0.5 + 0.2; // Bolinhas muito pequenas (entre 0.2 e 0.7px)
+      const speed = Math.random() * 0.002 + 0.001; // Velocidade bem suave
+      const angle = Math.random() * Math.PI * 2; // Ângulo aleatório
+      const distance = Math.random() * 400 + 50; // Distância aleatória maior
+
+      return {
+        x: canvas.width / 2,
+        y: canvas.height / 2,
+        size,
+        speed,
+        angle,
+        distance
+      };
+    }
+
+    function drawParticles() {
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+
+        p.angle += p.speed;
+        p.x = canvas.width / 2 + Math.cos(p.angle) * p.distance;
+        p.y = canvas.height / 2 + Math.sin(p.angle) * p.distance;
+
+        context.beginPath();
+        context.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        context.fillStyle = `rgba(255, 255, 255, 0.5)`; 
+        context.fill();
+      }
+    }
+
+    function animate() {
+      context.clearRect(0, 0, canvas.width, canvas.height);
+
+      drawParticles(); 
+
+      requestAnimationFrame(animate); 
+    }
+
+    function initParticles() {
+      for (let i = 0; i < numParticles; i++) {
+        particles.push(createParticle());
+      }
+      animate();
+    }
+
+    initParticles();
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+  </script>
+
 </body>
+
 </html>
